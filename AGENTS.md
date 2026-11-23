@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Flight data flows through `getFlightBoard` (src/lib/flights/flights.functions.ts) into the app's own `Flight` model; providers (sample, Swedavia) map into it so the UI never sees raw API shapes.
+- The Swedavia FlightInfo v2 provider activates only when the `SWEDAVIA_FLIGHTINFO_KEY` secret exists and runs server-side only, so the key never reaches the browser; failures fall back to sample data with a notice.
+- All flight times are formatted in Europe/Stockholm on server and client to avoid hydration mismatches.
+- Board state (airport, tab, search, status, airline, earlier) lives in URL search params via `parseBoardSearch`, so views are shareable.
