@@ -35,4 +35,4 @@ use the editor.
 - The Swedavia FlightInfo v2 provider activates only when the `SWEDAVIA_FLIGHTINFO_KEY` secret exists and runs server-side only, so the key never reaches the browser; failures fall back to sample data with a notice.
 - All flight times are formatted in Europe/Stockholm on server and client to avoid hydration mismatches.
 - Board state (airport, tab, search, status, airline, earlier) lives in URL search params via `parseBoardSearch`, so views are shareable.
-- The Avionio live-departures widget is an iframe shown only on the Departures tab and follows the selected airport; it is separate from the Buster board data, so filters do not apply to it.
+- The Avionio live widget is an iframe matching the active tab (departures or arrivals) and follows the selected airport; it is separate from the Buster board data, so filters do not apply to it.

@@ -200,7 +200,7 @@ function FlightBoardPage() {
           )}
         </div>
 
-        {tab === "departures" && <AvionioWidget airport={airportCode} />}
+        <AvionioWidget airport={airportCode} direction={tab} />
       </main>
     </div>
   );

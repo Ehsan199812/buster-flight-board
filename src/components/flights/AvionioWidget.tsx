@@ -1,17 +1,18 @@
 import { ExternalLink, Radio } from "lucide-react";
 
 import { getAirport, type AirportCode } from "@/lib/flights/airports";
+import type { FlightDirection } from "@/lib/flights/types";
 
 /**
  * Avionio's free live-departures widget, embedded as an iframe. It follows the
  * airport picked in the header. Its data is independent of the Buster board,
  * so our search and filters do not apply inside it.
  */
-export function AvionioWidget({ airport }: { airport: AirportCode }) {
+export function AvionioWidget({ airport, direction }: { airport: AirportCode; direction: FlightDirection }) {
   const info = getAirport(airport);
   const code = airport.toLowerCase();
-  const src = `https://www.avionio.com/widget/en/${code}/departures?style=3`;
-  const pageUrl = `https://www.avionio.com/en/airport/${code}/departures`;
+  const src = `https://www.avionio.com/widget/en/${code}/${direction}?style=3`;
+  const pageUrl = `https://www.avionio.com/en/airport/${code}/${direction}`;
 
   return (
     <section aria-labelledby="avionio-heading" className="mt-10">
@@ -22,7 +23,7 @@ export function AvionioWidget({ airport }: { airport: AirportCode }) {
             Live
           </p>
           <h2 id="avionio-heading" className="mt-1 font-display text-xl font-bold sm:text-2xl">
-            Live departures from {info.city}
+            {direction === "departures" ? `Live departures from ${info.city}` : `Live arrivals to ${info.city}`}
           </h2>
         </div>
         <a
@@ -39,7 +40,7 @@ export function AvionioWidget({ airport }: { airport: AirportCode }) {
         <iframe
           key={src}
           src={src}
-          title={`${airport} • ${info.name} – Live Departures`}
+          title={`${airport} • ${info.name} – Live ${direction === "departures" ? "Departures" : "Arrivals"}`}
           loading="lazy"
           className="block h-[560px] w-full border-0 sm:h-[650px]"
         />
@@ -50,10 +51,10 @@ export function AvionioWidget({ airport }: { airport: AirportCode }) {
           href={pageUrl}
           target="_blank"
           rel="noopener noreferrer"
-          title={`${airport} • ${info.name} - Live Departures`}
+          title={`${airport} • ${info.name} - Live ${direction === "departures" ? "Departures" : "Arrivals"}`}
           className="hover:text-foreground"
         >
-          {airport} • {info.name} - Live Departures
+          {airport} • {info.name} - Live {direction === "departures" ? "Departures" : "Arrivals"}
         </a>{" "}
         <span className="text-destructive">♥</span>{" "}
         <a
