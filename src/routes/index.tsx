@@ -4,6 +4,7 @@ import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router"
 import { Database, RefreshCw, SearchX } from "lucide-react";
 
 import { AppHeader } from "@/components/flights/AppHeader";
+import { AvionioWidget } from "@/components/flights/AvionioWidget";
 import { BoardToolbar } from "@/components/flights/BoardToolbar";
 import { FlightList } from "@/components/flights/FlightList";
 import { Button } from "@/components/ui/button";
@@ -198,6 +199,8 @@ function FlightBoardPage() {
             </p>
           )}
         </div>
+
+        {tab === "departures" && <AvionioWidget airport={airportCode} />}
       </main>
     </div>
   );
